@@ -12,6 +12,20 @@ return {
 		event = { "BufWritePre" },
 		cmd = { "ConformInfo" },
 
+		keys = {
+			{
+				"<F3>",
+				function()
+					require("conform").format({
+						async = true,
+						lsp_format = "fallback",
+					})
+				end,
+				mode = { "n", "v" },
+				desc = "Format code",
+			},
+		},
+
 		opts = {
 			formatters_by_ft = {
 				lua = { "stylua" },
@@ -36,19 +50,6 @@ return {
 				lsp_format = "fallback",
 			},
 		},
-
-		config = function(_, opts)
-			require("conform").setup(opts)
-
-			vim.keymap.set("n", "<F3>", function()
-				require("conform").format({
-					async = true,
-					lsp_format = "fallback",
-				})
-			end, {
-				desc = "Format code",
-			})
-		end,
 	},
 
 	{

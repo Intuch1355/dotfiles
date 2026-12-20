@@ -74,21 +74,6 @@ return {
 				-- Rename
 				map("n", "<F2>", vim.lsp.buf.rename, opts)
 
-				-- Format code
-				map(
-					{ "n", "v" },
-					"<F3>",
-					function()
-						require("conform").format({
-							async = true,
-							lsp_format = "fallback",
-						})
-					end,
-					vim.tbl_extend("force", opts, {
-						desc = "Format code",
-					})
-				)
-
 				-- Code actions
 				map("n", "<F4>", vim.lsp.buf.code_action, opts)
 			end,
