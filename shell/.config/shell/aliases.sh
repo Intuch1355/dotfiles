@@ -11,3 +11,11 @@ alias mkdir="mkdir -pv"
 alias cp="cp -iv"
 alias mv="mv -iv"
 alias rm="rm -i"
+
+# NixOS
+alias rebuild="sudo nixos-rebuild switch"
+alias update="sudo nixos-rebuild switch --upgrade"
+alias nixclean="sudo nix-collect-garbage -d"
+
+# macOS
+alias brewup="brew update && brew upgrade && brew cleanup"
