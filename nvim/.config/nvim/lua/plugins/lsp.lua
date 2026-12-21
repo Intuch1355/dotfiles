@@ -1,13 +1,8 @@
 -- LSP
--- Native Neovim LSP configuration with Mason
+-- Native Neovim LSP configuration
 
 return {
 	"neovim/nvim-lspconfig",
-
-	dependencies = {
-		"mason-org/mason.nvim",
-		"mason-org/mason-lspconfig.nvim",
-	},
 
 	config = function()
 		-- Lua-specific settings
@@ -24,20 +19,17 @@ return {
 			},
 		})
 
-		-- Install and enable language servers
-		require("mason-lspconfig").setup({
-			ensure_installed = {
-				"pyright",
-				"rust_analyzer",
-				"lua_ls",
-				"clangd",
-				"html",
-				"cssls",
-				"ts_ls",
-				"bashls",
-				"gopls",
-			},
-			automatic_enable = true,
+		-- Enable language servers
+		vim.lsp.enable({
+			"pyright",
+			"rust_analyzer",
+			"lua_ls",
+			"clangd",
+			"html",
+			"cssls",
+			"ts_ls",
+			"bashls",
+			"gopls",
 		})
 
 		-- Inlay hints
@@ -54,7 +46,9 @@ return {
 
 		-- LSP keymaps
 		vim.api.nvim_create_autocmd("LspAttach", {
-			group = vim.api.nvim_create_augroup("UserLspConfig", { clear = true }),
+			group = vim.api.nvim_create_augroup("UserLspConfig", {
+				clear = true,
+			}),
 
 			callback = function(event)
 				local map = vim.keymap.set

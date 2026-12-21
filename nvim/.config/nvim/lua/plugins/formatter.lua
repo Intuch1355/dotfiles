@@ -5,10 +5,6 @@ return {
 	{
 		"stevearc/conform.nvim",
 
-		dependencies = {
-			"mason-org/mason.nvim",
-		},
-
 		event = { "BufWritePre" },
 		cmd = { "ConformInfo" },
 
@@ -49,29 +45,6 @@ return {
 				timeout_ms = 2500,
 				lsp_format = "fallback",
 			},
-		},
-	},
-
-	{
-		"WhoIsSethDaniel/mason-tool-installer.nvim",
-
-		dependencies = {
-			"mason-org/mason.nvim",
-		},
-
-		opts = {
-			ensure_installed = {
-				"stylua",
-				"isort",
-				"black",
-				"clang-format",
-				"goimports",
-				"prettier",
-				"shfmt",
-			},
-
-			auto_update = false,
-			run_on_start = true,
 		},
 	},
 }
